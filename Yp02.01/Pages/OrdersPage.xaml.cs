@@ -15,14 +15,17 @@ using System.Windows.Shapes;
 
 namespace Yp02._01.Pages
 {
-    /// <summary>Просмотр заказов менеджером и администратором.</summary>
+    /// <summary>Просмотр заказов сотрудниками и управление заказами администратором.</summary>
     public partial class OrdersPage : Page
     {
+        private bool Admin => MainWindow.CurrentRole == "Администратор";
+
         public OrdersPage() { InitializeComponent(); }
 
         /// <summary>Связывает заказы с клиентами, пунктами выдачи и составом.</summary>
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
+            Actions.Visibility = Admin ? Visibility.Visible : Visibility.Collapsed;
             OrderList.ItemsSource = null;
             if (MainWindow.CurrentRole != "Администратор" && MainWindow.CurrentRole != "Менеджер") return;
             try
@@ -60,6 +63,39 @@ namespace Yp02._01.Pages
             catch (Exception ex)
             {
                 MessageBox.Show("Не удалось загрузить заказы. " + ex.GetBaseException().Message);
+            }
+        }
+
+        private void AddOrder(object sender, RoutedEventArgs e)
+        {
+            if (Admin) NavigationService.Navigate(new EditOrderPage());
+        }
+
+        private void EditOrder(object sender, RoutedEventArgs e)
+        {
+            if (!Admin) return;
+            if (OrderList.SelectedValue == null) { MessageBox.Show("Выберите заказ."); return; }
+            NavigationService.Navigate(new EditOrderPage((int)OrderList.SelectedValue));
+        }
+
+        /// <summary>Связанные позиции удаляются по внешнему ключу ON DELETE CASCADE.</summary>
+        private void DeleteOrder(object sender, RoutedEventArgs e)
+        {
+            if (!Admin) return;
+            if (OrderList.SelectedValue == null) { MessageBox.Show("Выберите заказ."); return; }
+            int id = (int)OrderList.SelectedValue;
+            if (MessageBox.Show("Удалить заказ № " + id + " и все его позиции?", "Удаление заказа",
+                MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+            try
+            {
+                int count = Core.Context.Database.ExecuteSqlCommand(
+                    "DELETE FROM [dbo].[Orders] WHERE [Id]=@p0", id);
+                MessageBox.Show(count == 0 ? "Заказ уже удалён." : "Заказ удалён.");
+                Page_Loaded(null, null);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Не удалось удалить заказ. " + ex.GetBaseException().Message);
             }
         }
 
