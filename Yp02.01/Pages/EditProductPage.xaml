@@ -6,9 +6,62 @@
       xmlns:local="clr-namespace:Yp02._01.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="EditProductPage">
-
-    <Grid>
-        
-    </Grid>
+      Title="EditProductPage" Background="White">
+    
+    <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Background="#F5DEB3" Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Page}}" FontWeight="Bold" FontSize="23" Padding="20"/>
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="12">
+            <Button Content="Отмена" Click="Back" Background="#F5DEB3"/>
+            <Button x:Name="SaveButton" Content="Сохранить" Click="Save"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="22,14">
+                <TextBlock Text="Наименование"/>
+                <TextBox x:Name="ProductName" MaxLength="400" TextWrapping="Wrap"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="22"/>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                        <TextBlock Text="Артикул"/>
+                        <TextBox x:Name="Article" MaxLength="30"/>
+                        <TextBlock Text="Категория"/>
+                        <ComboBox DisplayMemberPath="Name" SelectedValuePath="Id" x:Name="Category"/>
+                        <TextBlock Text="Производитель"/>
+                        <ComboBox DisplayMemberPath="Name" SelectedValuePath="Id" x:Name="Brand"/>
+                        <TextBlock Text="Поставщик"/>
+                        <ComboBox DisplayMemberPath="Name" SelectedValuePath="Id" x:Name="Supplier"/>
+                        <UniformGrid Rows="1">
+                            <StackPanel Margin="0,0,6,0">
+                                <TextBlock Text="Цена, ₽"/>
+                                <TextBox x:Name="Price"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="Скидка, %"/>
+                                <TextBox x:Name="Discount" Text="0"/>
+                            </StackPanel>
+                        </UniformGrid>
+                        <UniformGrid Rows="1">
+                            <StackPanel Margin="0,0,6,0">
+                                <TextBlock Text="Остаток"/>
+                                <TextBox x:Name="Stock" Text="0"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock Text="Единица"/>
+                                <TextBox x:Name="Unit" Text="шт." MaxLength="30"/>
+                            </StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <Image x:Name="Preview" Height="260" Stretch="Uniform"/>
+                        <Button Content="Выбрать фотографию" Click="Choose"/>
+                    </StackPanel>
+                </Grid>
+                <TextBlock Text="Описание"/>
+                <TextBox x:Name="Description" Height="85" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
 </Page>

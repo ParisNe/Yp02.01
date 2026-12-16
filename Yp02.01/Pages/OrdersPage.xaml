@@ -6,9 +6,33 @@
       xmlns:local="clr-namespace:Yp02._01.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="OrdersPage">
-
-    <Grid>
-        
-    </Grid>
+      Title="Заказы" Background="White" Language="ru-RU" Loaded="Page_Loaded">
+    <DockPanel Margin="24,16">
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <Button Content="К каталогу" DockPanel.Dock="Right" Click="Back"/>
+            <TextBlock Text="Заказы" FontWeight="Bold" FontSize="26" VerticalAlignment="Center"/>
+        </DockPanel>
+        <ListBox x:Name="OrderList" HorizontalContentAlignment="Stretch"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" BorderThickness="0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,4" Padding="16" BorderBrush="#DEB887" BorderThickness="1">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="24,0">
+                                <TextBlock Text="Дата доставки"/>
+                                <TextBlock Text="{Binding Delivery, StringFormat=dd.MM.yyyy}" FontWeight="Bold" FontSize="20"/>
+                            </StackPanel>
+                            <StackPanel>
+                                <TextBlock FontWeight="Bold" FontSize="18">Заказ № <Run Text="{Binding Id, Mode=OneWay}"/> • <Run Text="{Binding Status, Mode=OneWay}"/></TextBlock>
+                                <TextBlock Text="{Binding Items}" TextWrapping="Wrap" Margin="0,6"/>
+                                <TextBlock Text="{Binding Address}" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Client}"/>
+                                <TextBlock Text="{Binding Details}"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </DockPanel>
 </Page>

@@ -6,9 +6,44 @@
       xmlns:local="clr-namespace:Yp02._01.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="LoginPage">
+      Title="Авторизация"
+      Background="White">
 
     <Grid>
-        
+
+        <StackPanel Width="350"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+
+            <TextBlock Text="Авторизация"
+                       FontSize="28"
+                       FontWeight="Bold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,25"/>
+
+            <TextBlock Text="Логин"
+                       Margin="5,5,0,0"/>
+
+            <TextBox x:Name="LoginTextBox"
+                     MaxLength="200"/>
+
+            <TextBlock Text="Пароль"
+                       Margin="5,10,0,0"/>
+
+            <PasswordBox x:Name="PasswordTextBox"/>
+
+            <Button Content="Войти"
+                    Height="45"
+                    Margin="5,20,5,5"
+                    IsDefault="True"
+                    Click="Login_Click"/>
+
+            <Button Content="Войти как гость"
+                    Height="45"
+                    Background="#F5DEB3"
+                    Click="Guest_Click"/>
+
+        </StackPanel>
+
     </Grid>
 </Page>

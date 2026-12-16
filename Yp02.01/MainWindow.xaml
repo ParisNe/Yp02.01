@@ -5,8 +5,63 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Yp02._01"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="ООО МирИгрушек"
+        Height="700"
+        Width="1100"
+        MinHeight="550"
+        MinWidth="850"
+        WindowStartupLocation="CenterScreen"
+        FontFamily="Arial"
+        Background="White"
+        Icon="/images/icon.ico">
+
     <Grid>
-        <Button>aaaa</Button>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="80"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Background="#F5DEB3">
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Left"
+                        Margin="15,5">
+
+                <Image Source="/images/icon.png"
+                       Width="65"
+                       Height="65"
+                       Stretch="Uniform"/>
+
+                <TextBlock Text="МирИгрушек"
+                           FontSize="26"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center"
+                           Margin="15,0"/>
+
+            </StackPanel>
+
+            <StackPanel x:Name="UserPanel"
+                        Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Center"
+                        Visibility="Collapsed"
+                        Margin="15,0">
+
+                <TextBlock x:Name="UserNameText"
+                           VerticalAlignment="Center"
+                           Margin="10"/>
+
+                <Button Content="Выйти"
+                        Width="100"
+                        Click="Logout_Click"/>
+
+            </StackPanel>
+
+        </Grid>
+
+        <Frame x:Name="MainFrame"
+               Grid.Row="1"
+               NavigationUIVisibility="Hidden"/>
+
     </Grid>
 </Window>
