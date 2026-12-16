@@ -40,7 +40,9 @@ namespace Yp02._01.Pages
             public int Stock { get; set; }
             public bool Special => Discount > 17;
             public decimal Total => Math.Round(Price * (100 - Discount) / 100m, 2, MidpointRounding.AwayFromZero);
-            public string Picture => GetPicture(Photo);
+            public BitmapImage Picture { get; set; }
+            public string PhotoNote { get; set; }
+            public string Availability => Stock == 0 ? "Нет в наличии" : "На складе — " + Stock + " " + Unit;
         }
 
         public ProductsPage()
@@ -48,12 +50,66 @@ namespace Yp02._01.Pages
             InitializeComponent();
         }
 
-        /// <summary>Использует заглушку, если фотография отсутствует.</summary>
-        internal static string GetPicture(string name)
+        /// <summary>Читает фотографию из папки приложения или из ресурсов WPF.</summary>
+        /// <param name="name">Имя файла из Products.Photo.</param>
+        /// <returns>Декодированное изображение либо null, если оно недоступно.</returns>
+        internal static BitmapImage LoadPhoto(string name)
         {
-            string folder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images");
-            string file = Path.Combine(folder, Path.GetFileName(name ?? ""));
-            return File.Exists(file) ? file : Path.Combine(folder, "picture.png");
+            if (string.IsNullOrWhiteSpace(name)) return null;
+            string file;
+            try { file = Path.GetFileName(name.Trim()); }
+            catch (ArgumentException) { return null; }
+            if (string.IsNullOrWhiteSpace(file)) return null;
+
+            // В Excel указано .jpg, в архиве те же изображения имеют формат PNG.
+            string stem = Path.GetFileNameWithoutExtension(file);
+            var variants = new[] { file, stem + ".png", stem + ".jpg", stem + ".jpeg" };
+            foreach (string candidate in variants.Distinct(StringComparer.OrdinalIgnoreCase))
+            {
+                string disk = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", candidate);
+                foreach (bool resource in new[] { false, true })
+                {
+                    try
+                    {
+                        if (!resource && !File.Exists(disk)) continue;
+                        var uri = new Uri("pack://application:,,,/images/" + Uri.EscapeDataString(candidate));
+                        var info = resource ? Application.GetResourceStream(uri) : null;
+                        if (resource && info == null) continue;
+                        using (var stream = resource ? info.Stream : File.OpenRead(disk))
+                        {
+                            var photo = new BitmapImage();
+                            photo.BeginInit();
+                            photo.CacheOption = BitmapCacheOption.OnLoad;
+                            photo.StreamSource = stream;
+                            photo.EndInit();
+                            photo.Freeze();
+                            return photo;
+                        }
+                    }
+                    catch (Exception ex) { System.Diagnostics.Debug.WriteLine(candidate + " — " + ex.Message); }
+                }
+            }
+            return null;
+        }
+
+        /// <summary>Открывает карточку выбранного товара для любой роли.</summary>
+        private void ViewProduct(object sender, RoutedEventArgs e)
+        {
+            var card = ((FrameworkElement)sender).DataContext as Card;
+            if (card == null) return;
+            ProductsList.SelectedItem = card;
+            DetailPanel.DataContext = card;
+            BrowsePanel.Visibility = Visibility.Collapsed;
+            DetailPanel.Visibility = Visibility.Visible;
+            e.Handled = true;
+        }
+
+        private void CloseProduct(object sender, RoutedEventArgs e)
+        {
+            DetailPanel.Visibility = Visibility.Collapsed;
+            DetailPanel.DataContext = null;
+            BrowsePanel.Visibility = Visibility.Visible;
+            ProductsList.Focus();
         }
 
         /// <summary>Обновляет данные при возврате из редактора, сохраняя фильтры.</summary>
@@ -91,6 +147,16 @@ namespace Yp02._01.Pages
                                 Supplier = s.Name,
                                 Brand = b.Name
                             }).ToList();
+                BitmapImage placeholder = LoadPhoto("picture.png");
+                foreach (var card in products)
+                {
+                    card.Picture = LoadPhoto(card.Photo);
+                    if (card.Picture == null)
+                    {
+                        card.Picture = placeholder;
+                        card.PhotoNote = "Фото недоступно";
+                    }
+                }
                 Filter(null, null);
             }
             catch (Exception ex)

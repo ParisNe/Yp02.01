@@ -203,16 +203,6 @@
     <Resource Include="images\icon.png" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="images\1.JPG" />
-    <Resource Include="images\10.JPG" />
-    <Resource Include="images\2.JPG" />
-    <Resource Include="images\3.JPG" />
-    <Resource Include="images\4.JPG" />
-    <Resource Include="images\5.JPG" />
-    <Resource Include="images\6.JPG" />
-    <Resource Include="images\7.JPG" />
-    <Resource Include="images\8.JPG" />
-    <Resource Include="images\9.JPG" />
     <Resource Include="images\icon.jpg" />
     <Resource Include="images\picture.png" />
   </ItemGroup>
@@ -220,6 +210,16 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="images\1.png" />
+    <Resource Include="images\10.png" />
+    <Resource Include="images\2.png" />
+    <Resource Include="images\3.png" />
+    <Resource Include="images\4.png" />
+    <Resource Include="images\5.png" />
+    <Resource Include="images\6.png" />
+    <Resource Include="images\7.png" />
+    <Resource Include="images\8.png" />
+    <Resource Include="images\9.png" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>

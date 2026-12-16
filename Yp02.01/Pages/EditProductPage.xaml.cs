@@ -58,8 +58,7 @@ namespace Yp02._01.Pages
                 Category.SelectedValue = p.CategoryId;
                 Brand.SelectedValue = p.BrandId;
                 Supplier.SelectedValue = p.SupplierId;
-                string path = ProductsPage.GetPicture(p.Photo);
-                if (File.Exists(path)) Preview.Source = new BitmapImage(new Uri(path));
+                Preview.Source = ProductsPage.LoadPhoto(p.Photo) ?? ProductsPage.LoadPhoto("picture.png");
             }
             catch (Exception ex)
             {
