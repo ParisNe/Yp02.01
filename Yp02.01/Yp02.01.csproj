@@ -195,7 +195,6 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="db\" />
     <Folder Include="docs\" />
   </ItemGroup>
   <ItemGroup>
@@ -210,6 +209,7 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="db\DB_MirToys.sql" />
     <Resource Include="images\1.png" />
     <Resource Include="images\10.png" />
     <Resource Include="images\2.png" />
