@@ -8,6 +8,6 @@ namespace Yp02._01
 {
     internal class Core
     {
-        public static ToyStoreEntities Context = new ToyStoreEntities();
+        public static MirToysEntities Context = new MirToysEntities();
     }
 }

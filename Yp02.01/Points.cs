@@ -12,18 +12,18 @@ namespace Yp02._01
     using System;
     using System.Collections.Generic;
     
-    public partial class Manufacturers
+    public partial class Points
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public Manufacturers()
+        public Points()
         {
-            this.Products = new HashSet<Products>();
+            this.Orders = new HashSet<Orders>();
         }
     
-        public int ManufacturerId { get; set; }
-        public string ManufacturerName { get; set; }
+        public int Id { get; set; }
+        public string Name { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Products> Products { get; set; }
+        public virtual ICollection<Orders> Orders { get; set; }
     }
 }

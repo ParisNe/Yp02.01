@@ -20,8 +20,8 @@ namespace Yp02._01
             this.Products = new HashSet<Products>();
         }
     
-        public int SupplierId { get; set; }
-        public string SupplierName { get; set; }
+        public int Id { get; set; }
+        public string Name { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Products> Products { get; set; }

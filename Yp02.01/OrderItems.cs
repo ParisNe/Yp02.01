@@ -15,7 +15,7 @@ namespace Yp02._01
     public partial class OrderItems
     {
         public int OrderId { get; set; }
-        public int ProductId { get; set; }
+        public string Article { get; set; }
         public int Quantity { get; set; }
     
         public virtual Orders Orders { get; set; }

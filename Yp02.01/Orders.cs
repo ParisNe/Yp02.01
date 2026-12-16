@@ -20,18 +20,19 @@ namespace Yp02._01
             this.OrderItems = new HashSet<OrderItems>();
         }
     
-        public int OrderId { get; set; }
-        public System.DateTime OrderDate { get; set; }
-        public System.DateTime DeliveryDate { get; set; }
-        public int PickupPointId { get; set; }
-        public int UserId { get; set; }
-        public int ReceiveCode { get; set; }
-        public int OrderStatusId { get; set; }
+        public int Id { get; set; }
+        public Nullable<System.DateTime> Ordered { get; set; }
+        public System.DateTime Delivery { get; set; }
+        public int PointId { get; set; }
+        public int ClientId { get; set; }
+        public int PickupCode { get; set; }
+        public int StatusId { get; set; }
+        public string SourceDate { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OrderItems> OrderItems { get; set; }
-        public virtual OrderStatuses OrderStatuses { get; set; }
-        public virtual PickupPoints PickupPoints { get; set; }
+        public virtual Points Points { get; set; }
+        public virtual Statuses Statuses { get; set; }
         public virtual Users Users { get; set; }
     }
 }

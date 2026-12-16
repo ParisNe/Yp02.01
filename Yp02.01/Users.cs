@@ -20,11 +20,12 @@ namespace Yp02._01
             this.Orders = new HashSet<Orders>();
         }
     
-        public int UserId { get; set; }
+        public int Id { get; set; }
         public int RoleId { get; set; }
         public string FullName { get; set; }
         public string Login { get; set; }
-        public string Password { get; set; }
+        public byte[] Salt { get; set; }
+        public byte[] PasswordHash { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Orders> Orders { get; set; }

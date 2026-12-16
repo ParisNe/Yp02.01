@@ -12,16 +12,16 @@ namespace Yp02._01
     using System;
     using System.Collections.Generic;
     
-    public partial class PickupPoints
+    public partial class Statuses
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public PickupPoints()
+        public Statuses()
         {
             this.Orders = new HashSet<Orders>();
         }
     
-        public int PickupPointId { get; set; }
-        public string Address { get; set; }
+        public int Id { get; set; }
+        public string Name { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Orders> Orders { get; set; }

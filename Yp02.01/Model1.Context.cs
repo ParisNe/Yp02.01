@@ -13,10 +13,10 @@ namespace Yp02._01
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class ToyStoreEntities : DbContext
+    public partial class MirToysEntities : DbContext
     {
-        public ToyStoreEntities()
-            : base("name=ToyStoreEntities")
+        public MirToysEntities()
+            : base("name=MirToysEntities")
         {
         }
     
@@ -25,17 +25,16 @@ namespace Yp02._01
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<Brands> Brands { get; set; }
         public virtual DbSet<Categories> Categories { get; set; }
-        public virtual DbSet<Manufacturers> Manufacturers { get; set; }
         public virtual DbSet<OrderItems> OrderItems { get; set; }
         public virtual DbSet<Orders> Orders { get; set; }
-        public virtual DbSet<OrderStatuses> OrderStatuses { get; set; }
-        public virtual DbSet<PickupPoints> PickupPoints { get; set; }
+        public virtual DbSet<Points> Points { get; set; }
         public virtual DbSet<Products> Products { get; set; }
         public virtual DbSet<Roles> Roles { get; set; }
+        public virtual DbSet<Statuses> Statuses { get; set; }
         public virtual DbSet<Suppliers> Suppliers { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
-        public virtual DbSet<Units> Units { get; set; }
         public virtual DbSet<Users> Users { get; set; }
     }
 }
