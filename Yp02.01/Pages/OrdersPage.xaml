@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:Yp02._01.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-                  Title="Заказы" Background="White" Language="ru-RU" Loaded="Page_Loaded">
+      Title="Заказы" Background="White" Language="ru-RU" Loaded="Page_Loaded" Unloaded="Page_Unloaded">
     <Grid>
         <DockPanel x:Name="BrowsePanel" Margin="24,16">
             <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
@@ -16,8 +16,10 @@
                     <Button Content="Изменить" Click="EditOrder"/>
                     <Button Content="Удалить" Click="DeleteOrder" Background="#F5DEB3"/>
                 </StackPanel>
-                <TextBlock Text="Заказы" FontWeight="Bold" FontSize="26" VerticalAlignment="Center"/>
+                <TextBlock x:Name="ListTitle" Text="Заказы" FontWeight="Bold" FontSize="26" VerticalAlignment="Center"/>
             </DockPanel>
+            <TextBlock DockPanel.Dock="Top" x:Name="EmptyMessage" TextWrapping="Wrap" Margin="0,18"
+                   HorizontalAlignment="Center" Visibility="Collapsed"/>
             <ListBox x:Name="OrderList" SelectedValuePath="Id" HorizontalContentAlignment="Stretch"
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled" BorderThickness="0">
                 <ListBox.ItemContainerStyle>
@@ -86,3 +88,4 @@
         </DockPanel>
     </Grid>
 </Page>
+

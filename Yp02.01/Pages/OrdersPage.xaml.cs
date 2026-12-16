@@ -16,10 +16,32 @@ using System.Windows.Shapes;
 
 namespace Yp02._01.Pages
 {
-    /// <summary>Просмотр заказов сотрудниками и управление заказами администратором.</summary>
+    /// <summary>Клиенты видят свои заказы, сотрудники — все. Изменения доступны администратору.</summary>
     public partial class OrdersPage : Page
     {
-        private bool Admin => MainWindow.CurrentRole == "Администратор";
+        // Для демонстрации только базовых требований замените true на false.
+        private const bool EnableClientOrders = true;
+
+        internal static bool IsCustomer => EnableClientOrders && MainWindow.CurrentUserID > 0 &&
+            (MainWindow.CurrentRole == "Авторизированный клиент" ||
+             MainWindow.CurrentRole == "Авторизованный клиент" ||
+             MainWindow.CurrentRole == "Клиент");
+
+        private static bool Admin => MainWindow.CurrentUserID > 0 &&
+            MainWindow.CurrentRole == "Администратор";
+        private static bool Staff => Admin || (MainWindow.CurrentUserID > 0 &&
+            MainWindow.CurrentRole == "Менеджер");
+        internal static bool CanView => Staff || IsCustomer;
+
+        /// <summary>Очищает персональные данные, когда страница уходит из окна.</summary>
+        private void Page_Unloaded(object sender, RoutedEventArgs e)
+        {
+            DetailPanel.Visibility = Visibility.Collapsed;
+            DetailPanel.DataContext = null;
+            OrderList.ItemsSource = null;
+            BrowsePanel.Visibility = Visibility.Visible;
+            Actions.Visibility = Visibility.Collapsed;
+        }
 
         public OrdersPage() { InitializeComponent(); }
 
@@ -28,11 +50,22 @@ namespace Yp02._01.Pages
         {
             Actions.Visibility = Admin ? Visibility.Visible : Visibility.Collapsed;
             OrderList.ItemsSource = null;
-            if (MainWindow.CurrentRole != "Администратор" && MainWindow.CurrentRole != "Менеджер") return;
+            ListTitle.Text = Title = IsCustomer ? "Мои заказы" : "Заказы";
+            EmptyMessage.Visibility = Visibility.Collapsed;
+            if (!CanView)
+            {
+                EmptyMessage.Text = "Просмотр заказов недоступен.";
+                EmptyMessage.Visibility = Visibility.Visible;
+                return;
+            }
             try
             {
                 var db = Core.Context;
-                var orders = (from o in db.Orders
+                // Ограничиваем запрос до ToList. Однофамильцы могут иметь разные Id.
+                int userId = MainWindow.CurrentUserID;
+                var allowed = db.Orders.AsQueryable();
+                if (!Staff) allowed = allowed.Where(o => o.ClientId == userId);
+                var orders = (from o in allowed
                               join u in db.Users on o.ClientId equals u.Id
                               join s in db.Statuses on o.StatusId equals s.Id
                               join p in db.Points on o.PointId equals p.Id
@@ -47,8 +80,17 @@ namespace Yp02._01.Pages
                                   Status = s.Name,
                                   Address = p.Name
                               }).ToList();
-                var lines = db.OrderItems.Select(i => new { i.OrderId, i.Article, i.Quantity })
-                    .ToList().ToLookup(i => i.OrderId);
+                if (orders.Count == 0)
+                {
+                    EmptyMessage.Text = IsCustomer ? "У вас пока нет заказов." : "Заказов пока нет.";
+                    EmptyMessage.Visibility = Visibility.Visible;
+                    return;
+                }
+                var lines = (from i in db.OrderItems
+                             join o in allowed on i.OrderId equals o.Id
+                             orderby i.Article
+                             select new { i.OrderId, i.Article, i.Quantity })
+                            .ToList().ToLookup(i => i.OrderId);
                 OrderList.ItemsSource = orders.Select(o => new
                 {
                     o.Id,
@@ -70,7 +112,7 @@ namespace Yp02._01.Pages
         /// <summary>Открывает состав заказа без доступа к полям редактора.</summary>
         private void ViewOrder(object sender, RoutedEventArgs e)
         {
-            if (!Admin && MainWindow.CurrentRole != "Менеджер") return;
+            if (!CanView) return;
             var row = ((FrameworkElement)sender).DataContext;
             if (row == null) return;
             OrderList.SelectedItem = row;
@@ -80,7 +122,11 @@ namespace Yp02._01.Pages
             try
             {
                 var db = Core.Context;
-                var order = (from o in db.Orders
+                // Ограничиваем запрос до ToList. Однофамильцы могут иметь разные Id.
+                int userId = MainWindow.CurrentUserID;
+                var allowed = db.Orders.AsQueryable();
+                if (!Staff) allowed = allowed.Where(o => o.ClientId == userId);
+                var order = (from o in allowed
                              join u in db.Users on o.ClientId equals u.Id
                              join s in db.Statuses on o.StatusId equals s.Id
                              join p in db.Points on o.PointId equals p.Id
@@ -96,11 +142,12 @@ namespace Yp02._01.Pages
                              }).SingleOrDefault();
                 if (order == null)
                 {
-                    MessageBox.Show("Заказ больше не существует.");
+                    MessageBox.Show("Заказ не найден или недоступен.");
                     Page_Loaded(null, null);
                     return;
                 }
                 var rows = (from item in db.OrderItems
+                            join visible in allowed on item.OrderId equals visible.Id
                             join p in db.Products on item.Article equals p.Article
                             where item.OrderId == id
                             orderby p.Article

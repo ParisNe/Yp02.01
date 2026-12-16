@@ -116,7 +116,9 @@ namespace Yp02._01.Pages
         private void Page_Loaded(object sender, RoutedEventArgs e)
         {
             Actions.Visibility = Admin ? Visibility.Visible : Visibility.Collapsed;
-            OrdersButton.Visibility = Filters.Visibility = Staff ? Visibility.Visible : Visibility.Collapsed;
+            Filters.Visibility = Staff ? Visibility.Visible : Visibility.Collapsed;
+            OrdersButton.Content = OrdersPage.IsCustomer ? "Мои заказы" : "Заказы";
+            OrdersButton.Visibility = OrdersPage.CanView ? Visibility.Visible : Visibility.Collapsed;
             try
             {
                 var db = Core.Context;
@@ -189,7 +191,7 @@ namespace Yp02._01.Pages
 
         private void ShowOrders(object sender, RoutedEventArgs e)
         {
-            if (Staff) NavigationService.Navigate(new OrdersPage());
+            if (OrdersPage.CanView) NavigationService.Navigate(new OrdersPage());
         }
 
         private void Add(object sender, RoutedEventArgs e)
