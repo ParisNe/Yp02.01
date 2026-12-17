@@ -194,9 +194,7 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="docs\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Resource Include="images\icon.ico" />
     <Resource Include="images\icon.png" />
@@ -220,6 +218,9 @@
     <Resource Include="images\7.png" />
     <Resource Include="images\8.png" />
     <Resource Include="images\9.png" />
+    <Resource Include="docs\ER_MirToys.png" />
+    <Resource Include="docs\БлокСхемаИгрушки.png" />
+    <Resource Include="docs\ДиаграммаПроцентовИгрушки.png" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>
