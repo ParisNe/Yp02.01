@@ -5,8 +5,27 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Yp02._01"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+        Title="ВелосипедДрайв • Вход" Width="1100" Height="740" MinHeight="540" MinWidth="900" WindowStartupLocation="CenterScreen" Language="ru-RU">
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" TextElement.Foreground="White" Background="#6A5ACD" Height="76">
+            <Image Source="images/logo.png" Width="56" Margin="20,8"/>
+            <TextBlock Text="ВелосипедДрайв" FontSize="26" FontWeight="Bold" VerticalAlignment="Center"/>
+            <StackPanel x:Name="SessionPanel" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="14" Visibility="Collapsed">
+                <TextBlock x:Name="Person" VerticalAlignment="Center" Margin="10,0"/>
+                <Button Content="Выйти" Click="Logout"/>
+            </StackPanel>
+        </DockPanel>
+        <Grid>
+            <StackPanel x:Name="LoginPanel" Width="340" VerticalAlignment="Center">
+                <TextBlock Text="Вход в магазин" FontWeight="Bold" FontSize="28" Margin="0,0,0,24"/>
+                <TextBlock Text="Логин"/>
+                <TextBox x:Name="Login"/>
+                <TextBlock Text="Пароль"/>
+                <PasswordBox x:Name="Password" Padding="6" Margin="0,3,0,18"/>
+                <Button Content="Войти" Click="SignIn" IsDefault="True"/>
+                <Button Content="Продолжить как гость" Click="Guest" Background="#6A5ACD"/>
+            </StackPanel>
+            <ContentControl HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" x:Name="Screen" Visibility="Collapsed"/>
+        </Grid>
+    </DockPanel>
 </Window>
