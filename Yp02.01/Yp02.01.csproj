@@ -207,6 +207,9 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="BD\DB_Mater.sql" />
+    <Resource Include="docs\ER_Building.png" />
+    <Resource Include="docs\БлокСхемаСтройка.png" />
+    <Resource Include="docs\ДиаграммаПроцентовСтройка.png" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>
