@@ -187,6 +187,19 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="image\1.png" />
+    <Resource Include="image\10.png" />
+    <Resource Include="image\2.png" />
+    <Resource Include="image\3.png" />
+    <Resource Include="image\4.png" />
+    <Resource Include="image\5.png" />
+    <Resource Include="image\6.png" />
+    <Resource Include="image\7.png" />
+    <Resource Include="image\8.png" />
+    <Resource Include="image\9.png" />
+    <Resource Include="image\icon.ico" />
+    <Resource Include="image\logo.png" />
+    <Resource Include="image\picture.png" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>Model1.Context.cs</LastGenOutput>
